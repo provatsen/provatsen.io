@@ -13,6 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+.jm-feat{text-align:center}
+.jm-sub{color:var(--mute);margin-bottom:24px}
+.jm-box{max-width:520px;margin:auto;text-align:center}
+.jm-mantra{min-height:150px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.jm-mantra small{color:#f59e0b;font-weight:700}
+.jm-mantra .card p,.jm-mantra p{color:var(--text);margin-top:8px}
+.jm-mala{position:relative;width:min(330px,100%);aspect-ratio:1;margin:22px auto}
+.jm-mala svg{width:100%;height:100%}
+.jm-mala circle{fill:rgba(148,120,100,.35);transition:fill .2s}
+.jm-mala circle.lit{fill:#f59e0b}
+#jmTap{position:absolute;inset:14%;border-radius:50%;border:3px solid #f59e0b;background:var(--bg);overflow:hidden;box-shadow:0 0 45px -12px #f59e0b;user-select:none;touch-action:manipulation;transition:transform .1s}
+#jmTap:active{transform:scale(.96)}
+#jmTap span{position:relative;display:block}
+#jmTap strong{display:block;font-size:2.8rem;line-height:1.2}
+#jmFill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fbbf24,#d97706);opacity:.55;transition:height .3s}
+.jm-info{display:flex;justify-content:center;align-items:center;gap:20px}
+.jm-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
+.jm-shots figure{text-align:center}
+.jm-shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);transition:transform .25s,box-shadow .25s}
+.jm-shot:hover{transform:translateY(-6px);box-shadow:0 18px 35px -16px #f59e0b}
+.jm-shot img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.jm-shots figcaption{margin-top:8px;font-weight:600}
+#jmView{margin:auto;border:0;padding:0;background:transparent;overflow:visible;max-width:100vw}
+#jmView::backdrop{background:rgba(0,0,0,.88)}
+#jmView img{display:block;max-width:92vw;max-height:88vh;border-radius:16px}
+#jmView button{position:fixed;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;font-size:1.4rem;line-height:1}
+.jm-x{top:14px;right:14px}.jm-prev{left:8px;top:calc(50% - 22px)}.jm-next{right:8px;top:calc(50% - 22px)}
+@media(max-width:720px){.jm-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+</style>
 </head>
 <body>
 <div class="progress"></div>
@@ -41,19 +71,68 @@
   <p class="lead"><span class="bn">মন স্থির রেখে মন্ত্র জপ করুন, গণনার দায়িত্ব অ্যাপের।</span><span class="en">Keep your mind on the mantra and let the app do the counting.</span></p>
   <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.provat.japamala.app" target="_blank" rel="noopener">▶ <span class="bn">Google Play থেকে নিন</span><span class="en">Get it on Google Play</span></a><a class="btn" href="#try"><span class="bn">এখানেই চেষ্টা করুন</span><span class="en">Try it here</span></a></div>
  </div>
- <div class="avatar"><div class="ring"></div><img src="../assets/img/japa-icon.png" alt="JapaMala icon" width="320" height="320"></div>
+ <div class="avatar"><div class="ring"></div><img src="../assets/img/JapaMala_App_Icon (512 x 512 px).png" alt="JapaMala icon" width="320" height="320"></div>
 </section>
-<section><h2 class="title reveal"><span class="bn">বৈশিষ্ট্য</span><span class="en">Features</span></h2><div class="grid four"><div class="card tilt reveal"><span class="ico">📿</span><h3><span class="bn">১০৮ জপ গণনা</span><span class="en">108-bead counting</span></h3><p><span class="bn">প্রতিটি আবর্তন সহজে গুনুন।</span><span class="en">Count every round with ease.</span></p></div><div class="card tilt reveal"><span class="ico">📳</span><h3><span class="bn">কম্পন সংকেত</span><span class="en">Vibration feedback</span></h3><p><span class="bn">না তাকিয়েও গণনা টের পান।</span><span class="en">Feel the count without looking.</span></p></div><div class="card tilt reveal"><span class="ico">📊</span><h3><span class="bn">জপের ইতিহাস</span><span class="en">Japa history</span></h3><p><span class="bn">প্রতিদিনের জপ দেখে রাখুন।</span><span class="en">Keep track of your daily japa.</span></p></div><div class="card tilt reveal"><span class="ico">🔔</span><h3><span class="bn">স্মরণ বার্তা</span><span class="en">Reminders</span></h3><p><span class="bn">নিয়মিত জপের কথা মনে করিয়ে দেয়।</span><span class="en">Helps you keep a regular practice.</span></p></div></div></section>
+<section id="features">
+ <h2 class="title reveal"><span class="bn">বৈশিষ্ট্য</span><span class="en">Features</span></h2>
+ <div class="grid four"><article class="card tilt reveal jm-feat"><span class="ico">📿</span><h3><span class="bn">১০৮ দানার জপমালা</span><span class="en">108-bead mala</span></h3><p><span class="bn">প্রতিটি জপে মালার একটি করে দানা জ্বলে ওঠে।</span><span class="en">Each count lights one bead on the mala.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">🕉️</span><h3><span class="bn">মন্ত্র নির্বাচন</span><span class="en">Choose your mantra</span></h3><p><span class="bn">পছন্দের মন্ত্র বেছে নিয়ে জপ করুন।</span><span class="en">Pick the mantra you want to chant.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">🍯</span><h3><span class="bn">জপ সুধা</span><span class="en">Japa Sudha</span></h3><p><span class="bn">জপের সাথে সাথে পাত্রটি সুধায় ভরে ওঠে।</span><span class="en">The vessel fills with nectar as you chant.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">🎯</span><h3><span class="bn">দৈনিক লক্ষ্য</span><span class="en">Daily goal</span></h3><p><span class="bn">প্রতিদিন কত মালা জপ করবেন তা ঠিক করুন।</span><span class="en">Set how many malas to chant each day.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">📊</span><h3><span class="bn">ইতিহাস ও ধারাবাহিকতা</span><span class="en">History and streak</span></h3><p><span class="bn">দিনভিত্তিক হিসাব, মোট মালা ও ধারাবাহিক দিন।</span><span class="en">Daily records, total malas and your streak.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">🔔</span><h3><span class="bn">সকাল-সন্ধ্যার স্মরণ</span><span class="en">Morning and evening reminders</span></h3><p><span class="bn">নিজের সুবিধামতো সময়ে জপের কথা মনে করাবে।</span><span class="en">Reminds you to chant at your chosen time.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">🌙</span><h3><span class="bn">নিবিষ্ট মোড</span><span class="en">Distraction-free mode</span></h3><p><span class="bn">অন্ধকার পর্দায় শুধু জপের বৃত্ত।</span><span class="en">A dark screen with only the japa circle.</span></p></article><article class="card tilt reveal jm-feat"><span class="ico">⏱️</span><h3><span class="bn">ট্যাপ বিরতি ও কম্পন</span><span class="en">Tap delay and vibration</span></h3><p><span class="bn">ভুল করে দুবার গণনা ঠেকায়, মালা পূর্ণ হলে কম্পন দেয়।</span><span class="en">Prevents double counts and vibrates on each full mala.</span></p></article></div>
+</section>
+
 <section id="try">
  <h2 class="title reveal"><span class="bn">জপ করে দেখুন</span><span class="en">Try a round</span></h2>
- <p class="center reveal"><span class="bn">মাঝের বৃত্তে চাপ দিন। ১০৮ পূর্ণ হলে একটি আবর্তন হবে।</span><span class="en">Tap the circle. 108 taps complete one round.</span></p>
- <div class="mala reveal"><svg id="beads" viewBox="0 0 320 320" aria-hidden="true"></svg><button type="button" id="tap"><strong id="count">0</strong><small>/ 108</small></button></div>
- <p class="center"><span class="bn">আবর্তন</span><span class="en">Rounds</span>: <b id="rounds">0</b> · <button type="button" class="link" id="reset"><span class="bn">নতুন করে</span><span class="en">Reset</span></button></p>
+ <p class="center reveal jm-sub"><span class="bn">Start চাপুন, তারপর প্রতিটি মন্ত্রের পর বৃত্তে একবার চাপ দিন।</span><span class="en">Press Start, then tap the circle once after each mantra.</span></p>
+ <div class="jm-box card reveal">
+  <div class="jm-mantra" aria-live="polite">
+   <div id="jmBefore">
+    <small><span class="bn">শুরুর আগে</span><span class="en">Before you begin</span></small>
+    <p><span class="bn">জয় শ্রীকৃষ্ণ চৈতন্য প্রভু নিত্যানন্দ<br>শ্রী অদ্বৈত গদাধর শ্রীবাসাদি গৌর ভক্তবৃন্দ</span><span class="en">Jaya Sri Krishna Chaitanya Prabhu Nityananda<br>Sri Advaita Gadadhara Srivasadi Gaura Bhakta Vrinda</span></p>
+   </div>
+   <div id="jmDuring" hidden>
+    <small><span class="bn">জপ চলছে</span><span class="en">Now chanting</span></small>
+    <p><span class="bn">হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে<br>হরে রাম হরে রাম রাম রাম হরে হরে</span><span class="en">Hare Krishna Hare Krishna Krishna Krishna Hare Hare<br>Hare Rama Hare Rama Rama Rama Hare Hare</span></p>
+   </div>
+  </div>
+  <div class="jm-mala">
+   <svg id="jmRing" viewBox="0 0 320 320" aria-hidden="true"></svg>
+   <button type="button" id="jmTap"><i id="jmFill"></i><span><strong id="jmCount">START</strong><small id="jmOf" hidden>/ 108</small></span></button>
+  </div>
+  <p class="jm-info"><span><span class="bn">পূর্ণ মালা</span><span class="en">Completed malas</span>: <b id="jmRounds">0</b></span><button type="button" class="link" id="jmReset"><span class="bn">নতুন করে</span><span class="en">Reset</span></button></p>
+ </div>
 </section>
-<section><h2 class="title reveal"><span class="bn">স্ক্রিনশট</span><span class="en">Screenshots</span></h2><div class="shots"><img class="reveal" src="../assets/img/screen1.png" alt="JapaMala screenshot 1" width="270" height="540"><img class="reveal" src="../assets/img/screen2.png" alt="JapaMala screenshot 2" width="270" height="540"><img class="reveal" src="../assets/img/screen3.png" alt="JapaMala screenshot 3" width="270" height="540"><img class="reveal" src="../assets/img/screen4.png" alt="JapaMala screenshot 4" width="270" height="540"><img class="reveal" src="../assets/img/screen5.png" alt="JapaMala screenshot 4" width="270" height="540"><img class="reveal" src="../assets/img/screen6.png" alt="JapaMala screenshot 4" width="270" height="540"><img class="reveal" src="../assets/img/screen7.png" alt="JapaMala screenshot 4" width="270" height="540"><img class="reveal" src="../assets/img/screen8.png" alt="JapaMala screenshot 4" width="270" height="540"></div></section>
+
+<section id="screenshots">
+ <h2 class="title reveal"><span class="bn">স্ক্রিনশট</span><span class="en">Screenshots</span></h2>
+ <div class="jm-shots"><figure class="reveal"><button type="button" class="jm-shot" data-bn="জপ শুরু" data-en="Start chanting"><img src="../assets/img/screen1.png" alt="JapaMala: Start chanting" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">জপ শুরু</span><span class="en">Start chanting</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="জপ গণনা" data-en="Japa counter"><img src="../assets/img/screen2.png" alt="JapaMala: Japa counter" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">জপ গণনা</span><span class="en">Japa counter</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="নিবিষ্ট মোড" data-en="Distraction-free mode"><img src="../assets/img/screen8.png" alt="JapaMala: Distraction-free mode" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">নিবিষ্ট মোড</span><span class="en">Distraction-free mode</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="জপের ইতিহাস" data-en="Japa history"><img src="../assets/img/screen4.png" alt="JapaMala: Japa history" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">জপের ইতিহাস</span><span class="en">Japa history</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="নিজের মতো সেটিং" data-en="Customize"><img src="../assets/img/screen5.png" alt="JapaMala: Customize" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">নিজের মতো সেটিং</span><span class="en">Customize</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="লক্ষ্য ও স্মরণ" data-en="Goal and reminders"><img src="../assets/img/screen6.png" alt="JapaMala: Goal and reminders" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">লক্ষ্য ও স্মরণ</span><span class="en">Goal and reminders</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="অ্যাপ সম্পর্কে" data-en="About the app"><img src="../assets/img/screen3.png" alt="JapaMala: About the app" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">অ্যাপ সম্পর্কে</span><span class="en">About the app</span></figcaption></figure><figure class="reveal"><button type="button" class="jm-shot" data-bn="সহায়িকা ও তথ্য" data-en="Help and info"><img src="../assets/img/screen7.png" alt="JapaMala: Help and info" width="1080" height="1920" loading="lazy"></button><figcaption><span class="bn">সহায়িকা ও তথ্য</span><span class="en">Help and info</span></figcaption></figure></div>
+</section>
+
+<dialog id="jmView" aria-label="Screenshot">
+ <button type="button" class="jm-x" aria-label="বন্ধ / Close">✕</button>
+ <button type="button" class="jm-prev" aria-label="আগের / Previous">‹</button>
+ <img id="jmBig" src="data:," alt="">
+ <button type="button" class="jm-next" aria-label="পরের / Next">›</button>
+</dialog>
 </main>
 <footer>© <span id="year">2026</span> <span class="bn">প্রভাত সেন। সর্বস্বত্ব সংরক্ষিত।</span><span class="en">Provat Sen. All rights reserved.</span></footer>
 <button id="top" type="button" aria-label="উপরে / Top">↑</button>
 <script src="../assets/main.js"></script>
+<script>
+(()=>{
+ const id=x=>document.getElementById(x),ring=id('jmRing');
+ const dots=Array.from({length:108},(_,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle'),a=i/108*2*Math.PI-Math.PI/2;c.setAttribute('cx',160+150*Math.cos(a));c.setAttribute('cy',160+150*Math.sin(a));c.setAttribute('r',3.8);return ring.appendChild(c)});
+ let n=0,rounds=0,on=false;
+ const buzz=ms=>navigator.vibrate&&navigator.vibrate(ms);
+ const draw=()=>{id('jmCount').textContent=on?n:'START';id('jmOf').hidden=!on;id('jmBefore').hidden=on;id('jmDuring').hidden=!on;id('jmRounds').textContent=rounds;id('jmFill').style.height=(on?n/108*100:0)+'%';dots.forEach((d,i)=>d.classList.toggle('lit',on&&i<n))};
+ id('jmTap').onclick=()=>{if(!on){on=true;n=0}else if(++n>=108){rounds++;on=false;n=0;buzz(800)}else buzz(25);draw()};
+ id('jmReset').onclick=()=>{on=false;n=rounds=0;draw()};
+ const view=id('jmView'),big=id('jmBig'),shots=[...document.querySelectorAll('.jm-shot')];let k=0;
+ const show=i=>{k=(i+shots.length)%shots.length;const s=shots[k],im=s.querySelector('img');big.src=im.src;big.alt=im.alt};
+ shots.forEach((s,i)=>s.onclick=()=>{show(i);view.showModal()});
+ view.querySelector('.jm-x').onclick=()=>view.close();
+ view.querySelector('.jm-prev').onclick=()=>show(k-1);
+ view.querySelector('.jm-next').onclick=()=>show(k+1);
+ view.onclick=e=>{if(e.target===view)view.close()};
+ view.onkeydown=e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)};
+})();
+</script>
 </body>
 </html>
